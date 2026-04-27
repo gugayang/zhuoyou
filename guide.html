@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>规则讲解 · 桌游研究室</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo" onclick="location.href='index.html'">
+      <span class="logo-icon">♟</span>
+      <div>
+        <div class="logo-main">桌游研究室</div>
+        <div class="logo-sub">Board Game Lab</div>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="guide.html" class="nav-link active">规则讲解</a>
+      <a href="design.html" class="nav-link">机制研究</a>
+    </nav>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-zone-label">📖 ZONE 01 · GUIDE</div>
+    <h1 class="page-title">规则讲解 &amp; 攻略</h1>
+    <p class="page-desc">方舟动物园 · Ark Nova &nbsp;·&nbsp; 1-4人 &nbsp;·&nbsp; 90-150分钟</p>
+  </div>
+</div>
+
+<!-- TOP TAB NAVIGATION -->
+<div class="guide-tabs">
+  <button class="guide-tab-btn active" onclick="switchTab('setup')">
+    <span class="tab-icon">🎮</span>
+    <span class="tab-text">开局设置</span>
+  </button>
+  <button class="guide-tab-btn" onclick="switchTab('turn')">
+    <span class="tab-icon">⚡</span>
+    <span class="tab-text">玩家回合</span>
+  </button>
+  <button class="guide-tab-btn" onclick="switchTab('endgame')">
+    <span class="tab-icon">🏆</span>
+    <span class="tab-text">结束计分</span>
+  </button>
+</div>
+
+<!-- MOBILE GUIDE TABS -->
+<div class="mobile-guide-tabs">
+  <div class="mobile-guide-tabs-inner">
+    <button class="mobile-tab-btn active" onclick="switchTab('setup')">
+      <span>🎮</span> 开局设置
+    </button>
+    <button class="mobile-tab-btn" onclick="switchTab('turn')">
+      <span>⚡</span> 玩家回合
+    </button>
+    <button class="mobile-tab-btn" onclick="switchTab('endgame')">
+      <span>🏆</span> 结束计分
+    </button>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-nav-items">
+    <a href="index.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">🏠</span>
+      <span class="mobile-nav-label">首页</span>
+    </a>
+    <a href="guide.html" class="mobile-nav-item active">
+      <span class="mobile-nav-icon">📖</span>
+      <span class="mobile-nav-label">规则</span>
+    </a>
+    <a href="design.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">🔬</span>
+      <span class="mobile-nav-label">研究</span>
+    </a>
+  </div>
+</nav>
+
+<!-- GUIDE LAYOUT -->
+<div class="guide-layout">
+
+  <!-- SIDEBAR NAV -->
+  <aside class="guide-sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-logo">📋 目录</div>
+      
+      <!-- Tab 1: 开局设置 -->
+      <nav class="sidebar-nav tab-nav" data-tab="setup">
+        <a href="#setup-1" class="sidebar-link active" onclick="setActive(this)">
+          <span class="snum">1.1</span>公共区域设置
+        </a>
+        <a href="#setup-2" class="sidebar-link" onclick="setActive(this)">
+          <span class="snum">1.2</span>个人设置
+        </a>
+        <a href="#setup-3" class="sidebar-link" onclick="setActive(this)">
+          <span class="snum">1.3</span>起始数值速查
+        </a>
+      </nav>
+      
+      <!-- Tab 2: 玩家回合 -->
+      <nav class="sidebar-nav tab-nav hidden" data-tab="turn">
+        <a href="#turn-1" class="sidebar-link active" onclick="setActive(this)">
+          <span class="snum">2.1</span>回合总览
+        </a>
+        <a href="#action-cards" class="sidebar-link" onclick="setActive(this)">
+          <span class="snum">2.2</span>5种行动卡
+        </a>
+        <a href="#ac-upgrade" class="sidebar-link" onclick="setActive(this)">
+          <span class="snum">2.3</span>行动卡升级
+        </a>
+        <a href="#action-x" class="sidebar-link" onclick="setActive(this)">
+          <span class="snum">2.4</span>X令牌
+        </a>
+        <a href="#rest" class="sidebar-link" onclick="setActive(this)">
+          <span class="snum">2.5</span>休息回合
+        </a>
+      </nav>
+      
+      <!-- Tab 3: 结束计分 -->
+      <nav class="sidebar-nav tab-nav hidden" data-tab="endgame">
+        <a href="#endgame-1" class="sidebar-link active" onclick="setActive(this)">
+          <span class="snum">3.1</span>结束条件
+        </a>
+        <a href="#endgame-2" class="sidebar-link" onclick="setActive(this)">
+          <span class="snum">3.2</span>计分方式
+        </a>
+        <a href="#endgame-3" class="sidebar-link" onclick="setActive(this)">
+          <span class="snum">3.3</span>胜负判断
+        </a>
+        <a href="#endgame-4" class="sidebar-link" onclick="setActive(this)">
+          <span class="snum">3.4</span>新手误区
+        </a>
+      </nav>
+      
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-tags">
+        <span class="tag-green">引擎构建</span>
+        <span class="tag-green">双轨计分</span>
+        <span class="tag-green">行动卡循环</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="guide-main">
+
+    <!-- 游戏流程总览 -->
+    <div class="guide-flow-overview">
+      <div class="gfo-header">
+        <span class="gfo-icon">🗺️</span>
+        <span class="gfo-title">游戏流程全图</span>
+      </div>
+      <div class="gfo-timeline">
+        <div class="gfo-step gfo-step--1">
+          <span class="gfo-num">1</span>
+          <span class="gfo-label">开局设置</span>
+        </div>
+        <div class="gfo-arrow">→</div>
+        <div class="gfo-step gfo-step--2">
+          <span class="gfo-num">2</span>
+          <span class="gfo-label">玩家回合</span>
+          <span class="gfo-loop">循环</span>
+        </div>
+        <div class="gfo-arrow">→</div>
+        <div class="gfo-step gfo-step--3">
+          <span class="gfo-num">3</span>
+          <span class="gfo-label">休息回合</span>
+        </div>
+        <div class="gfo-arrow">↻</div>
+        <div class="gfo-step gfo-step--4">
+          <span class="gfo-num">4</span>
+          <span class="gfo-label">结束判定</span>
+        </div>
+      </div>
+      <div class="gfo-goal">
+        <span class="gfo-goal-icon">🏆</span>
+        <span class="gfo-goal-text">终局目标：<strong>保护值 ≥ 魅力值</strong> → 两轨相遇，触发计分</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════ TAB 1: 开局设置 ════════════════════════ -->
+    <div class="guide-tab-content active" data-tab="setup">
+      
+      <section id="setup" class="guide-section">
+        <p class="guide-intro">把桌面分成两块：公共区域放大家共享的东西，每位玩家领自己的一套物料。</p>
+
+        <!-- 1-1 公共区域 -->
+        <div id="setup-1" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">1.1</span> 公共区域设置</h3>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-dot"></div>
+              <div class="step-body"><strong>放置主游戏板</strong>，右侧摆放协会版图，两块版图垂直排列方便所有玩家查看。</div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot"></div>
+              <div class="step-body">
+                <strong>初始化三条公共轨道标记</strong>
+                <div class="mini-table">
+                  <div class="mt-row"><span class="mt-key">保护轨道</span><span class="mt-val">所有玩家从 0 格开始</span></div>
+                  <div class="mt-row"><span class="mt-key">声望轨道</span><span class="mt-val">所有玩家从 1 格开始</span></div>
+                  <div class="mt-row"><span class="mt-key">魅力值轨道</span><span class="mt-val">先手=0格，后手依次+1（2人：0/1，4人：0/1/2/3）</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot"></div>
+              <div class="step-body">
+                <strong>奖励板块（Bonus Tiles）— 共9张，每局用4张</strong>：
+                洗混9张奖励板块，随机翻开4张，<strong>正面朝上</strong>放置在主游戏板上有编号的4个空白黄色格子上。
+                剩余5张放回盒子，本局不使用。
+                <div class="mini-table">
+                  <div class="mt-row"><span class="mt-key">位置限制</span><span class="mt-val">只能放空白黄格，编号0和1那两个带图标的格子不放</span></div>
+                  <div class="mt-row"><span class="mt-key">触发方式</span><span class="mt-val">推进到该编号格时，自动获得板块奖励</span></div>
+                  <div class="mt-row"><span class="mt-key">与地图奖励的区别</span><span class="mt-val">这是公共奖励池，所有玩家共享；动物园地图上还有各自不同的个人奖励格（7张地图各有一套）</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot"></div>
+              <div class="step-body"><strong>放休息标记</strong>在休息轨上，与玩家人数对应的位置。</div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot"></div>
+              <div class="step-body"><strong>动物园卡组</strong>：洗混212张，放在版图抽牌堆位置；抽6张暂时面朝下放展示区，稍后翻正面。</div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot"></div>
+              <div class="step-body"><strong>协会版图</strong>：下方放3张保护项目卡；在指定位置各放1个伙伴动物园标记和1个大学标记。</div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot"></div>
+              <div class="step-body"><strong>终局计分卡</strong>和<strong>保护项目卡组</strong>洗混备用。</div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot"></div>
+              <div class="step-body"><strong class="highlight-warn">2人局特殊规则</strong>：用未用颜色的标记挡住特定空格（捐赠列左3格 + 3张保护项目卡各一个空格）。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-2 玩家个人设置 -->
+        <div id="setup-2" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">1.2</span> 每位玩家个人设置</h3>
+          <p class="rule-desc">每人按以下顺序领取自己的全套物料，顺序不重要但别漏了。</p>
+
+          <div class="setup-grid">
+            <div class="setup-card">
+              <div class="setup-icon">💰</div>
+              <div class="setup-info">
+                <div class="setup-name">起始金钱</div>
+                <div class="setup-val">25 枚</div>
+                <div class="setup-note">放记事本位置</div>
+              </div>
+            </div>
+            <div class="setup-card">
+              <div class="setup-icon">🧑‍💼</div>
+              <div class="setup-info">
+                <div class="setup-name">事务员</div>
+                <div class="setup-val">4 个</div>
+                <div class="setup-note">1个工作位，3个备用</div>
+              </div>
+            </div>
+            <div class="setup-card">
+              <div class="setup-icon">🗺️</div>
+              <div class="setup-info">
+                <div class="setup-name">动物园地图</div>
+                <div class="setup-val">1 张</div>
+                <div class="setup-note">随机选2张留1张，新手用地图A</div>
+              </div>
+            </div>
+            <div class="setup-card">
+              <div class="setup-icon">🃏</div>
+              <div class="setup-info">
+                <div class="setup-name">起始手牌</div>
+                <div class="setup-val">8抽4</div>
+                <div class="setup-note">抽8张选4张，弃4张</div>
+              </div>
+            </div>
+            <div class="setup-card">
+              <div class="setup-icon">🎯</div>
+              <div class="setup-info">
+                <div class="setup-name">行动卡</div>
+                <div class="setup-val">5 张</div>
+                <div class="setup-note">动物卡必须放1号位，其余随意</div>
+              </div>
+            </div>
+            <div class="setup-card">
+              <div class="setup-icon">🧱</div>
+              <div class="setup-info">
+                <div class="setup-name">玩家指示物</div>
+                <div class="setup-val">25 个</div>
+                <div class="setup-note">7个预放+18备用</div>
+              </div>
+            </div>
+            <div class="setup-card">
+              <div class="setup-icon">🏠</div>
+              <div class="setup-info">
+                <div class="setup-name">标准围栏</div>
+                <div class="setup-val">1组（3格）</div>
+                <div class="setup-note">地图左下角，避开岩石</div>
+              </div>
+            </div>
+            <div class="setup-card">
+              <div class="setup-icon">📋</div>
+              <div class="setup-info">
+                <div class="setup-name">终局计分卡</div>
+                <div class="setup-val">2 张</div>
+                <div class="setup-note">全程保密</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout--tip">
+            <div class="callout-label">💡 起始手牌怎么选</div>
+            <p>从公共牌堆抽8张，仔细看，挑4张最想要的。优先选能互相配合的组合，或能立即打出有协同效应的卡。弃掉的4张面朝上放到弃牌区。</p>
+          </div>
+        </div>
+
+        <!-- 1-3 起始数值速查 -->
+        <div id="setup-3" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">1.3</span> 起始数值速查表</h3>
+          <table class="info-table">
+            <thead>
+              <tr><th>项目</th><th>数值</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>起始金钱</td><td><strong>25</strong></td><td>—</td></tr>
+              <tr><td>起始手牌上限</td><td><strong>3张</strong></td><td>有大学后提升至5张</td></tr>
+              <tr><td>起始手牌（开局抽）</td><td><strong>8抽4</strong></td><td>抽8张选4张，弃4张面朝上</td></tr>
+              <tr><td>事务员总数</td><td><strong>4个</strong></td><td>1工作位 + 3备用</td></tr>
+              <tr><td>玩家指示物</td><td><strong>25个</strong></td><td>7预放地图左侧 + 18备用</td></tr>
+              <tr><td>标准围栏</td><td><strong>3格</strong></td><td>开局已放置</td></tr>
+              <tr><td>保护轨道起始</td><td><strong>0</strong></td><td>所有人起点相同</td></tr>
+              <tr><td>声望轨道起始</td><td><strong>1</strong></td><td>所有人起点相同</td></tr>
+              <tr><td>魅力值轨道起始</td><td><strong>先手0，后手+1</strong></td><td>2人：0/1，4人：0/1/2/3</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+    </div><!-- /tab1 -->
+
+    <!-- ════════════════════════ TAB 2: 玩家回合 ════════════════════════ -->
+    <div class="guide-tab-content" data-tab="turn">
+      
+      <section id="turn" class="guide-section">
+        <p class="guide-intro">游戏没有固定回合数，每轮轮流执行。核心循环：<strong>选行动 → 执行 → 卡位右移</strong>。</p>
+
+        <!-- 回合总览 -->
+        <div id="turn-1" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">2.1</span> 回合总览</h3>
+          <div class="big-flow">
+            <div class="big-flow-step">
+              <div class="bf-icon">🎴</div>
+              <div class="bf-body">
+                <strong>选一张行动卡</strong>
+                <p>从自己面前的5张行动卡中选一张（也可以选X令牌）。</p>
+              </div>
+            </div>
+            <div class="bf-arrow">→</div>
+            <div class="big-flow-step">
+              <div class="bf-icon">⚡</div>
+              <div class="bf-body">
+                <strong>执行效果</strong>
+                <p>按该位置行动卡的当前效果操作，或拿X令牌强化行动卡。</p>
+              </div>
+            </div>
+            <div class="bf-arrow">→</div>
+            <div class="big-flow-step">
+              <div class="bf-icon">🔄</div>
+              <div class="bf-body">
+                <strong>卡位右移</strong>
+              </div>
+            </div>
+          </div>
+          <div class="callout callout--info">
+            <div class="callout-label">关键：卡位右移规则</div>
+            <p>执行完的行动卡移到<strong>最左边</strong>（1号位），其他4张依次右移。刚用过的卡下次效果最弱，没用过的卡效果最强。<strong>不能连续两次用同一张卡</strong>，中间必须穿插其他行动把它"顶"回来。</p>
+          </div>
+        </div>
+
+        <!-- 五种行动卡 -->
+        <div id="action-cards" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">2.2</span> 五种行动卡详解</h3>
+          <p class="rule-desc">每张卡有5个位置等级（1最弱 → 5最强），位置越靠右效果越强。选择哪张卡 + 这张卡当前在哪个位置，是整个游戏的核心决策。</p>
+
+          <!-- 行动卡子Tab导航 -->
+          <div class="ac-sub-tabs">
+            <button class="ac-sub-tab active" onclick="switchAcTab('draw')">
+              <span>🃏</span> 抽卡
+            </button>
+            <button class="ac-sub-tab" onclick="switchAcTab('build')">
+              <span>🏗️</span> 建造
+            </button>
+            <button class="ac-sub-tab" onclick="switchAcTab('animal')">
+              <span>🐘</span> 动物
+            </button>
+            <button class="ac-sub-tab" onclick="switchAcTab('assoc')">
+              <span>🤝</span> 协会
+            </button>
+            <button class="ac-sub-tab" onclick="switchAcTab('sponsor')">
+              <span>💰</span> 赞助
+            </button>
+          </div>
+
+          <!-- 抽卡 -->
+          <div class="ac-panel active" data-ac="draw" id="ac-draw">
+            <div class="acd-header">
+              <div class="acd-icon">🃏</div>
+              <div>
+                <div class="acd-name">抽卡</div>
+                <div class="acd-en">Card</div>
+              </div>
+            </div>
+
+            <!-- 一级效果 -->
+            <div class="acd-level">
+              <div class="acd-level-label">🥉 一级效果</div>
+              <div class="acd-positions">
+                <div class="pos-label">位置效果（1→5越来越好）</div>
+                <div class="pos-track">
+                  <div class="pos-slot"><div class="pos-num">1</div><div class="pos-desc">抽<strong>1</strong>张，弃1张</div></div>
+                  <div class="pos-slot"><div class="pos-num">2</div><div class="pos-desc">抽<strong>1</strong>张</div></div>
+                  <div class="pos-slot"><div class="pos-num">3</div><div class="pos-desc">抽<strong>2</strong>张，弃1张</div></div>
+                  <div class="pos-slot"><div class="pos-num">4</div><div class="pos-desc">抽<strong>2</strong>张</div></div>
+                  <div class="pos-slot"><div class="pos-num">5</div><div class="pos-desc">抽<strong>3</strong>张，弃1张<br/><em>或</em>精选1张</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 二级效果 -->
+            <div class="acd-level">
+              <div class="acd-level-label">🥇 二级效果</div>
+              <div class="acd-positions">
+                <div class="pos-track">
+                  <div class="pos-slot"><div class="pos-num">1</div><div class="pos-desc">抓<strong>1</strong>张</div></div>
+                  <div class="pos-slot"><div class="pos-num">2</div><div class="pos-desc">抓<strong>2</strong>张，弃1张</div></div>
+                  <div class="pos-slot"><div class="pos-num">3</div><div class="pos-desc">抓<strong>2</strong>张<br/><em>或</em>精选1张</div></div>
+                  <div class="pos-slot"><div class="pos-num">4</div><div class="pos-desc">抓<strong>3</strong>张，弃1张<br/><em>或</em>精选1张</div></div>
+                  <div class="pos-slot"><div class="pos-num">5</div><div class="pos-desc">抓<strong>4</strong>张，弃1张<br/><em>或</em>精选1张</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout--info">
+              <div class="callout-label">休息轨推进两格</div>
+              <p>执行抽卡行动时，休息标记前进 <strong>2格</strong>（而非普通行动的1格）。</p>
+            </div>
+            <div class="callout callout--warn">
+              <div class="callout-label">⭐ 精选：从声望范围内的展示区选卡</div>
+              <p>精选可以直接从展示区抓取符合当前声望限制的动物卡，跳过牌库抽牌。但<strong>必须在声望范围内</strong>（即该卡必须是你当前可以打出的）。</p>
+            </div>
+            <div class="acd-rules">
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 可以</div>
+                <p>精选：跳过抽牌，从展示区直接收入1张符合声望限制的卡</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge cannot">⚠️ 注意</div>
+                <p>手牌暂时超过上限（3/5张）没有即时惩罚；只有在<strong>休息回合</strong>才需将手牌弃置至上限——抓牌时可先超上限，但休息前必须弃到位</p>
+              </div>
+            </div>
+          </div><!-- /抽卡面板 -->
+
+          <!-- 建造 -->
+          <div class="ac-panel" data-ac="build" id="ac-build">
+            <div class="acd-header">
+              <div class="acd-icon">🏗️</div>
+              <div>
+                <div class="acd-name">建造</div>
+                <div class="acd-en">Build</div>
+              </div>
+            </div>
+
+            <!-- 一级效果 -->
+            <div class="acd-level">
+              <div class="acd-level-label">🥉 一级效果</div>
+              <div class="acd-positions">
+                <div class="pos-label">位置效果（1→5越来越强；任意位置均可建造贩售亭/休憩亭/标准饲养区/萌宠）</div>
+                <div class="pos-track">
+                  <div class="pos-slot"><div class="pos-num">1</div><div class="pos-desc">建造<strong>1</strong>格围栏<br/><em>或</em>贩售亭/休憩亭/标准饲养区/萌宠</div></div>
+                  <div class="pos-slot"><div class="pos-num">2</div><div class="pos-desc">建造<strong>2</strong>格围栏<br/><em>或</em>贩售亭/休憩亭/标准饲养区/萌宠</div></div>
+                  <div class="pos-slot"><div class="pos-num">3</div><div class="pos-desc">建造<strong>3</strong>格围栏<br/><em>或</em>贩售亭/休憩亭/标准饲养区/萌宠</div></div>
+                  <div class="pos-slot"><div class="pos-num">4</div><div class="pos-desc">建造<strong>4</strong>格围栏<br/><em>或</em>贩售亭/休憩亭/标准饲养区/萌宠</div></div>
+                  <div class="pos-slot"><div class="pos-num">5</div><div class="pos-desc">建造<strong>5</strong>格围栏<br/><em>或</em>休憩亭+贩售亭<br/><em>或</em>贩售亭/休憩亭/标准饲养区/萌宠</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 二级效果 -->
+            <div class="acd-level">
+              <div class="acd-level-label">🥇 二级效果</div>
+              <div class="acd-positions">
+                <div class="pos-track">
+                  <div class="pos-slot"><div class="pos-num">1</div><div class="pos-desc">建造<strong>1</strong>格围栏</div></div>
+                  <div class="pos-slot"><div class="pos-num">2</div><div class="pos-desc">建造<strong>2</strong>格围栏</div></div>
+                  <div class="pos-slot"><div class="pos-num">3</div><div class="pos-desc">建造<strong>3</strong>格围栏</div></div>
+                  <div class="pos-slot"><div class="pos-num">4</div><div class="pos-desc">建造<strong>4</strong>格围栏<br/><em>或</em>建造贩售亭/爬虫馆/猛禽园</div></div>
+                  <div class="pos-slot"><div class="pos-num">5</div><div class="pos-desc">建造<strong>5</strong>格围栏<br/><em>或</em>休憩亭+贩售亭<br/><em>或</em>爬虫馆/猛禽园</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="acd-rules">
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 建造费用</div>
+                <p>建造围栏/标准饲养区：<strong>每格支付2元</strong></p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 可以</div>
+                <p>建造围栏：新围栏必须与已有围栏相邻（斜向不相邻），不能超出边界</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 可以</div>
+                <p>解锁奖励格：围栏覆盖到地图奖励格时，立即获得对应奖励</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge cannot">⚠️ 注意</div>
+                <p>围栏不能与岩石重叠，不能孤立存在（必须与已有围栏相连）</p>
+              </div>
+            </div>
+
+            <!-- 建筑类型详解 -->
+            <div class="building-types-section" style="margin-top: 24px; padding: 16px; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); border-radius: 8px;">
+              <div style="font-size: 1.1rem; font-weight: 600; color: #34d399; margin-bottom: 12px;">🏗️ 建筑类型详解</div>
+              
+              <div style="margin-bottom: 12px;">
+                <div style="font-weight: 600; color: #e2e8f0; margin-bottom: 4px;">标准饲养区</div>
+                <div style="color: #94a3b8; font-size: 0.9rem;">建造时数字面朝上，代表等待动物入住</div>
+              </div>
+
+              <div style="margin-bottom: 12px;">
+                <div style="font-weight: 600; color: #e2e8f0; margin-bottom: 4px;">特殊饲养区 <span style="color: #fbbf24; font-size: 0.8rem;">（每种只能建造一个）</span></div>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0;">
+                  <span style="background: rgba(251,191,36,0.15); color: #fbbf24; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem;">萌宠园</span>
+                  <span style="background: rgba(251,191,36,0.15); color: #fbbf24; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem;">鸟禽馆</span>
+                  <span style="background: rgba(251,191,36,0.15); color: #fbbf24; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem;">爬行馆</span>
+                </div>
+                <div style="background: rgba(251,191,36,0.1); padding: 10px; border-radius: 6px; border-left: 3px solid #fbbf24; margin-top: 8px;">
+                  <div style="font-weight: 600; color: #fbbf24; font-size: 0.9rem; margin-bottom: 4px;">⭐ 居住迁移机制</div>
+                  <div style="color: #94a3b8; font-size: 0.85rem; line-height: 1.5;">建造特殊饲养区时，若已有动物满足入住条件，可立即将其迁入，并将该动物的<strong>最小饲养区尺寸</strong>改为<strong>待入住</strong>状态。<br/>例：一个2格动物原本住在3格饲养区，若此时同时有2格和3格空位，将2格面朝上（而非3格）。<br/><span style="color: #f87171;">⚠️ 仅建造当回合可迁移，之后不可再迁</span></div>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 12px;">
+                <div style="font-weight: 600; color: #e2e8f0; margin-bottom: 4px;">休憩亭</div>
+                <div style="color: #94a3b8; font-size: 0.9rem;">建造时<strong>立即获得1点魅力分</strong></div>
+              </div>
+
+              <div>
+                <div style="font-weight: 600; color: #e2e8f0; margin-bottom: 4px;">贩售亭</div>
+                <ul style="color: #94a3b8; font-size: 0.9rem; margin: 0; padding-left: 18px; line-height: 1.6;">
+                  <li>贩售亭之间<strong>必须相隔至少2格</strong></li>
+                  <li>休息回合：贩售亭<strong>每挨着一个建筑获得1元</strong>（按建筑结算，非按贩售亭边缘）</li>
+                </ul>
+              </div>
+            </div>
+          </div><!-- /建造面板 -->
+
+          <!-- 动物 -->
+          <div class="ac-panel" data-ac="animal" id="ac-animal">
+            <div class="acd-header">
+              <div class="acd-icon">🐘</div>
+              <div>
+                <div class="acd-name">动物</div>
+                <div class="acd-en">Animal</div>
+              </div>
+            </div>
+
+            <!-- 一级效果 -->
+            <div class="acd-level">
+              <div class="acd-level-label">🥉 一级效果</div>
+              <div class="acd-positions">
+                <div class="pos-label">从手牌打出动物卡</div>
+                <div class="pos-track">
+                  <div class="pos-slot"><div class="pos-num">1</div><div class="pos-desc">不能打出卡牌</div></div>
+                  <div class="pos-slot"><div class="pos-num">2</div><div class="pos-desc">打出 <strong>1</strong> 张</div></div>
+                  <div class="pos-slot"><div class="pos-num">3</div><div class="pos-desc">打出 <strong>1</strong> 张</div></div>
+                  <div class="pos-slot"><div class="pos-num">4</div><div class="pos-desc">打出 <strong>1</strong> 张</div></div>
+                  <div class="pos-slot"><div class="pos-num">5</div><div class="pos-desc">打出 <strong>2</strong> 张</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 二级效果 -->
+            <div class="acd-level">
+              <div class="acd-level-label">🥇 二级效果</div>
+              <div class="acd-positions">
+                <div class="pos-track">
+                  <div class="pos-slot"><div class="pos-num">1</div><div class="pos-desc">打出 <strong>1</strong> 张</div></div>
+                  <div class="pos-slot"><div class="pos-num">2</div><div class="pos-desc">打出 <strong>1</strong> 张</div></div>
+                  <div class="pos-slot"><div class="pos-num">3</div><div class="pos-desc">打出 <strong>2</strong> 张</div></div>
+                  <div class="pos-slot"><div class="pos-num">4</div><div class="pos-desc">打出 <strong>2</strong> 张</div></div>
+                  <div class="pos-slot"><div class="pos-num">5</div><div class="pos-desc">打出 <strong>2</strong> 张<br/><em>+</em> 增加 <strong>1</strong> 点声望值</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout--key">
+              <div class="callout-label">⭐ 打出动物卡必须同时满足两个条件</div>
+              <p>① <strong>围栏足够大</strong>（卡左上角标注，1-4格不等）<br/>② <strong>支付费用</strong>（卡右下角标注）<br/>部分动物还有额外要求（关联动物园图标、大学图标、赞助商标记等）。</p>
+            </div>
+            <div class="acd-rules">
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 可以</div>
+                <p>关联动物园减费：每有1个关联动物园图标，费用 -3（可叠加）</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 可以</div>
+                <p>大学图标满足：打出缺少"大学"要求的动物（需先建好大学）</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge cannot">❌ 不能</div>
+                <p>围栏不足时不能放（即使费用够也不行）</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge cannot">❌ 不能</div>
+                <p>费用不足时不能打出（即使围栏够也不行）</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge cannot">❌ 不能</div>
+                <p>不满足动物卡特殊条件时不能打出</p>
+              </div>
+            </div>
+          </div><!-- /动物面板 -->
+
+          <!-- 协会 -->
+          <div class="ac-panel" data-ac="assoc" id="ac-assoc">
+            <div class="acd-header">
+              <div class="acd-icon">🤝</div>
+              <div>
+                <div class="acd-name">协会</div>
+                <div class="acd-en">Association</div>
+              </div>
+            </div>
+            <div class="callout callout--info" style="margin-bottom: 16px;">
+              <div class="callout-label">一句话总结</div>
+              <p>获取各种<strong>行动条件、buff</strong>以及<strong>积分</strong>的行动类型</p>
+            </div>
+
+            <!-- 一级效果 -->
+            <div class="acd-level">
+              <div class="acd-level-label">🥉 一级效果</div>
+              <div class="acd-positions">
+                <div class="pos-label">派事务员执行对应行动</div>
+                <div class="pos-track">
+                  <div class="pos-slot"><div class="pos-num">1</div><div class="pos-desc"><strong>无法进行任何行动</strong></div></div>
+                  <div class="pos-slot"><div class="pos-num">2</div><div class="pos-desc"><strong>提升声望点</strong><br/>提升两个声望点；每到达/经过对应声望格子获得奖励</div></div>
+                  <div class="pos-slot"><div class="pos-num">3</div><div class="pos-desc"><strong>拿取合作大洲</strong><br/>不能重复拿已有的大洲图标</div></div>
+                  <div class="pos-slot"><div class="pos-num">4</div><div class="pos-desc"><strong>拿取合作大学</strong><br/>不能重复拿已有合作大学</div></div>
+                  <div class="pos-slot"><div class="pos-num">5</div><div class="pos-desc"><strong>保护项目</strong><br/>完成基础/手牌/已有保护项目卡</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 二级效果 -->
+            <div class="acd-level">
+              <div class="acd-level-label">🥇 二级效果</div>
+              <div class="acd-positions">
+                <div class="pos-track">
+                  <div class="pos-slot"><div class="pos-num">1</div><div class="pos-desc"><strong>无法进行任何行动</strong></div></div>
+                  <div class="pos-slot"><div class="pos-num">2</div><div class="pos-desc">提升声望点（2点）<br/><em>+</em> 可额外捐赠</div></div>
+                  <div class="pos-slot"><div class="pos-num">3</div><div class="pos-desc">拿取合作大洲</div></div>
+                  <div class="pos-slot"><div class="pos-num">4</div><div class="pos-desc">拿取合作大学</div></div>
+                  <div class="pos-slot"><div class="pos-num">5</div><div class="pos-desc">保护项目（任意方式）</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="acd-rules">
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 可以</div>
+                <p>派事务员到合作动物园：获得资金、关联动物园图标、特殊能力</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 可以</div>
+                <p>派事务员到大学：满足动物卡的"大学"图标要求（手牌上限提升至5张）</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 可以</div>
+                <p>派事务员到保护站：获得保护值</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge cannot">❌ 不能</div>
+                <p>其他玩家的事务员与你无关；当某强度下已有你的一名事务员时，再进行此强度的任务需<strong>多派遣一个事务员</strong></p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge cannot">❌ 不能</div>
+                <p>没有可用事务员时不能执行此行动</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge cannot">❌ 不能</div>
+                <p>合作大洲/合作大学不能重复拿取</p>
+              </div>
+            </div>
+          </div><!-- /协会面板 -->
+
+          <!-- 赞助 -->
+          <div class="ac-panel" data-ac="sponsor" id="ac-sponsor">
+            <div class="acd-header">
+              <div class="acd-icon">💰</div>
+              <div>
+                <div class="acd-name">赞助</div>
+                <div class="acd-en">Sponsor</div>
+              </div>
+            </div>
+
+            <!-- 一级效果 -->
+            <div class="acd-level">
+              <div class="acd-level-label">🥉 一级效果</div>
+              <div class="acd-positions">
+                <div class="pos-label">打出对应等级的赞助商卡，或选择休息拿对应金币</div>
+                <div class="pos-track">
+                  <div class="pos-slot"><div class="pos-num">1</div><div class="pos-desc">打出最高等级 <strong>1</strong> 的赞助商卡<br/><em>或</em>休息获得 <strong>1</strong> 元</div></div>
+                  <div class="pos-slot"><div class="pos-num">2</div><div class="pos-desc">打出最高等级 <strong>2</strong> 的赞助商卡<br/><em>或</em>休息获得 <strong>2</strong> 元</div></div>
+                  <div class="pos-slot"><div class="pos-num">3</div><div class="pos-desc">打出最高等级 <strong>3</strong> 的赞助商卡<br/><em>或</em>休息获得 <strong>3</strong> 元</div></div>
+                  <div class="pos-slot"><div class="pos-num">4</div><div class="pos-desc">打出最高等级 <strong>4</strong> 的赞助商卡<br/><em>或</em>休息获得 <strong>4</strong> 元</div></div>
+                  <div class="pos-slot"><div class="pos-num">5</div><div class="pos-desc">打出最高等级 <strong>5</strong> 的赞助商卡<br/><em>或</em>休息获得 <strong>5</strong> 元</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 二级效果 -->
+            <div class="acd-level">
+              <div class="acd-level-label">🥇 二级效果</div>
+              <div class="acd-positions">
+                <div class="pos-track">
+                  <div class="pos-slot"><div class="pos-num">1</div><div class="pos-desc">打出最高等级 <strong>2</strong> 的赞助商卡（1张或多张）<br/><em>或</em>休息获得 <strong>2</strong> 元</div></div>
+                  <div class="pos-slot"><div class="pos-num">2</div><div class="pos-desc">打出最高等级 <strong>3</strong> 的赞助商卡（1张或多张）<br/><em>或</em>休息获得 <strong>4</strong> 元</div></div>
+                  <div class="pos-slot"><div class="pos-num">3</div><div class="pos-desc">打出最高等级 <strong>4</strong> 的赞助商卡（1张或多张）<br/><em>或</em>休息获得 <strong>6</strong> 元</div></div>
+                  <div class="pos-slot"><div class="pos-num">4</div><div class="pos-desc">打出最高等级 <strong>5</strong> 的赞助商卡（1张或多张）<br/><em>或</em>休息获得 <strong>8</strong> 元</div></div>
+                  <div class="pos-slot"><div class="pos-num">5</div><div class="pos-desc">打出最高等级 <strong>5</strong> 的赞助商卡（1张或多张）<br/><em>或</em>休息获得 <strong>10</strong> 元</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="acd-rules">
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 可以</div>
+                <p>获得资金支持、特殊增益效果，降低其他卡牌费用等</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge can">✅ 可以</div>
+                <p>部分赞助商卡提供永久能力（整局有效）</p>
+              </div>
+              <div class="acd-rule-item">
+                <div class="acdr-badge cannot">❌ 不能</div>
+                <p>费用不足时不能打出</p>
+              </div>
+            </div>
+          </div><!-- /赞助面板 -->
+        </div><!-- /action-cards -->
+
+        <!-- 行动卡升级总览 -->
+        <div id="ac-upgrade" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">2.3</span> 行动卡升级逻辑</h3>
+          <p class="rule-desc">游戏中有<strong>4种途径</strong>来升级行动卡牌。升级是<strong>一次性</strong>的（每张卡只能升级一次），且你无法升级全部5张行动卡——必须做出取舍。</p>
+
+          <!-- 4种升级途径 -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+            <div style="padding: 12px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); border-radius: 8px;">
+              <div style="font-weight: 600; color: #93c5fd; margin-bottom: 4px;">🛡️ 途径一：保护记录条</div>
+              <div style="color: #94a3b8; font-size: 0.88rem;">保护值达到<strong>2分</strong>时，升级一张行动卡</div>
+            </div>
+            <div style="padding: 12px; background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3); border-radius: 8px;">
+              <div style="font-weight: 600; color: #fbbf24; margin-bottom: 4px;">⭐ 途径二：声望记录条</div>
+              <div style="color: #94a3b8; font-size: 0.88rem;">声望达到<strong>5点</strong>时，升级一张行动卡</div>
+            </div>
+            <div style="padding: 12px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 8px;">
+              <div style="font-weight: 600; color: #34d399; margin-bottom: 4px;">🏗️ 途径三：第二所大学</div>
+              <div style="color: #94a3b8; font-size: 0.88rem;">建造<strong>第二所大学</strong>时，升级一张行动卡</div>
+            </div>
+            <div style="padding: 12px; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); border-radius: 8px;">
+              <div style="font-weight: 600; color: #c084fc; margin-bottom: 4px;">🤝 途径四：第二家合作动物园</div>
+              <div style="color: #94a3b8; font-size: 0.88rem;">获得<strong>第二个合作动物园</strong>时，升级一张行动卡</div>
+            </div>
+          </div>
+
+          <!-- 各卡升级效果表 -->
+          <table class="info-table upgrade-summary-table">
+            <thead>
+              <tr>
+                <th>行动卡</th>
+                <th>升级后核心效果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🃏 抽卡</strong></td>
+                <td>精选范围扩大至声望展示区；精选从等级3起可用</td>
+              </tr>
+              <tr>
+                <td><strong>🏗️ 建造</strong></td>
+                <td>可建造爬虫馆/猛禽园；可建紫色铲子格；可同时建多个</td>
+              </tr>
+              <tr>
+                <td><strong>🐘 动物</strong></td>
+                <td>分裂打出；可从声望展示区打出动物</td>
+              </tr>
+              <tr>
+                <td><strong>💰 赞助</strong></td>
+                <td>打出X+1级赞助商（多张，手牌/声望区）；休息得2×X金币</td>
+              </tr>
+              <tr>
+                <td><strong>🤝 协会</strong></td>
+                <td>完成多个任务（总强度≤当前强度）；可打展示区保护项目；可额外捐赠</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout callout--key">
+            <div class="callout-label">💡 升级是自由选择的</div>
+            <p>当4种途径之一被触发时，<strong>由你决定</strong>升级哪张行动卡。例如：声望达到5点时，你可以选择升级抽卡、建造、动物、赞助或协会中的<strong>任意一张</strong>。</p>
+          </div>
+
+          <div class="callout callout--warn">
+            <div class="callout-label">⚠ 你无法升级全部行动卡！</div>
+            <p>每场游戏最多有<strong>4次升级机会</strong>（4种途径各触发一次），但你有5张行动卡。必须决定哪些对你最为重要，集中资源优先升级。</p>
+          </div>
+        </div><!-- /ac-upgrade -->
+
+        <!-- X令牌 -->
+        <div id="action-x" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">2.4</span> X令牌 · 不触发行动的选择</h3>
+          <div class="callout callout--highlight">
+            <div class="callout-label">⭐ X令牌是什么</div>
+            <p>这是<strong>替代执行行动卡</strong>的一种选择。选它 = 你不执行任何行动卡，而是拿1个X令牌，选择一张行动卡放置到强度1（不触发此卡牌效果）。</p>
+          </div>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-dot">①</div>
+              <div class="step-body"><strong>拿1个X令牌</strong>（从公共区拿）</div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot">②</div>
+              <div class="step-body"><strong>选择1张行动卡</strong>，将其放置到强度1（不触发效果）</div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot">③</div>
+              <div class="step-body"><strong>不执行任何行动</strong></div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot">④</div>
+              <div class="step-body"><strong>5张行动卡全部右移1位</strong></div>
+            </div>
+          </div>
+          <div class="callout callout--tip">
+            <div class="callout-label">💡 什么时候用X令牌</div>
+            <p>X令牌让你选择一张不想在这个回合触发的行动卡，将其放置到强度1（下次使用时效果更强）。可以用来保留关键卡牌，等下一轮再用。</p>
+          </div>
+        </div><!-- /action-x -->
+
+        <!-- 休息回合 -->
+        <div id="rest" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">2.5</span> 休息回合 · 什么时候触发</h3>
+
+          <div class="callout callout--info">
+            <div class="callout-label">⏰ 触发条件</div>
+            <p>公共休息轨上有一个<strong>休息标记</strong>，每当它前进到达终点格时，立即触发<strong>休息阶段</strong>。每位玩家的每个行动回合都会让休息标记前进1格。</p>
+          </div>
+
+          <p class="rule-desc" style="margin-top:1.5rem;"><strong>休息阶段，所有玩家依次执行以下5个步骤：</strong></p>
+
+          <div class="rest-steps">
+            <div class="rest-step">
+              <div class="rest-num">1️⃣</div>
+              <div class="rest-body">
+                <div class="rest-title">检查手牌上限</div>
+                <div class="rest-desc">弃掉多余卡牌（通常为3张，拿取对应的合作大学可升至5张）</div>
+              </div>
+            </div>
+            <div class="rest-step">
+              <div class="rest-num">2️⃣</div>
+              <div class="rest-body">
+                <div class="rest-title">取回互动标记</div>
+                <div class="rest-desc">取回所有行动卡牌上的互动标记</div>
+              </div>
+            </div>
+            <div class="rest-step">
+              <div class="rest-num">3️⃣</div>
+              <div class="rest-body">
+                <div class="rest-title">重置协会事务员</div>
+                <div class="rest-desc">取回各自的协会事务员，并填补相应的大洲和大学</div>
+              </div>
+            </div>
+            <div class="rest-step">
+              <div class="rest-num">4️⃣</div>
+              <div class="rest-body">
+                <div class="rest-title">补充展示区</div>
+                <div class="rest-desc">弃掉展示区中1和2的卡牌，并将3456向前挪动并补充卡牌</div>
+              </div>
+            </div>
+            <div class="rest-step">
+              <div class="rest-num">5️⃣</div>
+              <div class="rest-body">
+                <div class="rest-title">结算收入</div>
+                <div class="rest-desc">每位玩家结算各自的收入（不一定都是资金收入，紫色区域一般都是休息结算）</div>
+                <div class="rest-note" style="margin-top:8px; padding:8px 12px; background:rgba(59,130,246,0.1); border-radius:6px;">
+                  <div style="font-weight:600; color:#93c5fd; margin-bottom:6px;">收入来源：</div>
+                  <ul style="margin:0; padding-left:16px; color:#94a3b8; line-height:1.6;">
+                    <li>魅力记录条下方的黑色数字收入</li>
+                    <li>贩售亭收入：相邻的建筑数量（标准饲养区必须已入住才算），每个建筑算1元</li>
+                    <li>已打出的蓝色赞助商卡牌紫色色块的收入</li>
+                    <li>动物园版图左侧已拿走方块的紫色部分收入</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout--warn">
+            <div class="callout-label">⚠️ 休息阶段时机</div>
+            <p>休息标记到终点 → <strong>立即暂停</strong>所有玩家当前回合 → 所有人依次执行休息阶段 → 休息标记重置 → 游戏继续。<strong>先触发休息的玩家先执行</strong>，顺序很重要！</p>
+          </div>
+        </div><!-- /rest -->
+
+      </section>
+    </div><!-- /tab2 -->
+
+    <!-- ════════════════════════ TAB 3: 结束计分 ════════════════════════ -->
+    <div class="guide-tab-content" data-tab="endgame">
+      
+      <section id="endgame" class="guide-section">
+        <p class="guide-intro">两个分数"相向而行"，相遇即结束。差值越小，分数越高。</p>
+
+        <!-- 结束条件 -->
+        <div id="endgame-1" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">3.1</span> 游戏结束触发条件</h3>
+          <div class="callout callout--highlight">
+            <div class="callout-label">🎯 核心触发条件</div>
+            <p>当任意玩家的 <strong>魅力值标记</strong> 和 <strong>保护值标记</strong> 在各自轨道上<strong>相遇或交叉</strong>时，游戏结束。</p>
+          </div>
+
+          <div class="track-visual">
+            <div class="track-row">
+              <div class="track-label">魅力值轨道</div>
+              <div class="track-bar">
+                <div class="track-start">← 0</div>
+                <div class="track-fill" style="width:65%"></div>
+                <div class="track-arrow">→</div>
+                <div class="track-end">MAX</div>
+              </div>
+            </div>
+            <div class="track-row">
+              <div class="track-label">保护轨道</div>
+              <div class="track-bar">
+                <div class="track-start">0 →</div>
+                <div class="track-fill-right" style="width:65%"></div>
+                <div class="track-arrow">←</div>
+                <div class="track-end">MAX</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout--info">
+            <div class="callout-label">📍 相遇 vs 交叉</div>
+            <p><strong>相遇：</strong>两标记格数相等（差值为0）<br/><strong>交叉：</strong>保护值标记超过了魅力值标记（差值为负数）。交叉比相遇的得分更高！</p>
+          </div>
+
+          <div class="callout callout--warn">
+            <div class="callout-label">⚠️ 谁触发了条件？</div>
+            <p>触发玩家的回合<strong>立即停止</strong>，其他玩家完成当前整轮后游戏结算。所以<strong>别只顾自己推，要盯对手进度</strong>！</p>
+          </div>
+        </div>
+
+        <!-- 计分 -->
+        <div id="endgame-2" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">3.2</span> 计分方式</h3>
+
+          <div class="callout callout--highlight">
+            <div class="callout-label">🏆 最终得分公式</div>
+            <div class="score-formula">
+              <div class="sf-row"><span>魅力值</span><span class="sf-op">−</span><span>保护值</span><span class="sf-eq">=</span><span>你的得分</span></div>
+            </div>
+            <p style="margin-top:0.8rem;font-size:0.9rem;color:var(--text-muted);">差值越小越好（负数 = 交叉 = 超高分）</p>
+          </div>
+
+          <div class="score-table-grid">
+            <div class="score-example">
+              <div class="se-title">示例 A</div>
+              <div class="se-row"><span>魅力值</span><span>8</span></div>
+              <div class="se-row"><span>保护值</span><span>8</span></div>
+              <div class="se-divider"></div>
+              <div class="se-result">8 − 8 = <strong>0分</strong></div>
+              <div class="se-note">刚好相遇</div>
+            </div>
+            <div class="score-example">
+              <div class="se-title">示例 B</div>
+              <div class="se-row"><span>魅力值</span><span>6</span></div>
+              <div class="se-row"><span>保护值</span><span>10</span></div>
+              <div class="se-divider"></div>
+              <div class="se-result">6 − 10 = <strong>−4分</strong></div>
+              <div class="se-note">交叉了！负分也是好分</div>
+            </div>
+            <div class="score-example">
+              <div class="se-title">示例 C</div>
+              <div class="se-row"><span>魅力值</span><span>12</span></div>
+              <div class="se-row"><span>保护值</span><span>4</span></div>
+              <div class="se-divider"></div>
+              <div class="se-result">12 − 4 = <strong>8分</strong></div>
+              <div class="se-note">保护值落后太多，差值大</div>
+            </div>
+          </div>
+
+          <div class="callout callout--key">
+            <div class="callout-label">⭐ 核心结论</div>
+            <p>两条线必须<strong>同时接近</strong>才能得高分。从第一轮就要两边一起推，这是方舟动物园最核心的策略逻辑。</p>
+          </div>
+        </div>
+
+        <!-- 胜负判断 -->
+        <div id="endgame-3" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">3.3</span> 胜负判断流程</h3>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-dot">①</div>
+              <div class="step-body">触发玩家的回合<strong>立即停止</strong></div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot">②</div>
+              <div class="step-body">其他玩家完成当前<strong>整轮</strong>（到触发玩家左手边为止）</div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot">③</div>
+              <div class="step-body">所有人计算最终得分，<strong>差值最小者获胜</strong></div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot">④</div>
+              <div class="step-body">平局：保护值较高者获胜</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 新手误区 -->
+        <div id="endgame-4" class="rule-block">
+          <h3 class="rule-block-title"><span class="rbt-num">3.4</span> 新手最容易踩的坑 · 总对照表</h3>
+          <table class="info-table">
+            <thead><tr><th>❌ 误区</th><th>✅ 正确做法</th></tr></thead>
+            <tbody>
+              <tr><td>只刷魅力值 / 只刷保护值</td><td>两边必须同步推进，差值越小越好</td></tr>
+              <tr><td>囤着好卡等"完美时机"</td><td>早打早受益，手牌上限到了强制弃牌血亏</td></tr>
+              <tr><td>忽视关联动物园的 -3 减费</td><td>每个图标减3费，多个叠加滚雪球</td></tr>
+              <tr><td>连续反复用同一强行动</td><td>用完变弱，必须等它充能回来</td></tr>
+              <tr><td>贩售亭随便摆</td><td>两亭之间至少隔2格</td></tr>
+              <tr><td>忽视休息的收入</td><td>支持保护项目增加每次休息的收入</td></tr>
+              <tr><td>不关注对手进度</td><td>对手快触发结束时，你也快推保护值赶超</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+    </div><!-- /tab3 -->
+
+  </main><!-- /guide-main -->
+</div><!-- /guide-layout -->
+
+<footer class="site-footer">
+  <p>🎲 桌游研究室 · 玩得明白，做得漂亮</p>
+</footer>
+
+<script>
+// Tab switching
+function switchTab(tabId) {
+  // Update desktop tab buttons
+  document.querySelectorAll('.guide-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('onclick').includes(tabId));
+  });
+
+  // Update mobile tab buttons
+  document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('onclick').includes(tabId));
+  });
+
+  // Update tab content
+  document.querySelectorAll('.guide-tab-content').forEach(content => {
+    content.classList.toggle('active', content.dataset.tab === tabId);
+  });
+
+  // Update sidebar navigation
+  document.querySelectorAll('.tab-nav').forEach(nav => {
+    nav.classList.toggle('hidden', nav.dataset.tab !== tabId);
+  });
+
+  // Scroll to top of main content
+  document.querySelector('.guide-main').scrollTop = 0;
+}
+
+// Sidebar active state
+function setActive(el) {
+  const parentNav = el.closest('.tab-nav');
+  if (parentNav) {
+    parentNav.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  }
+  el.classList.add('active');
+}
+
+// Action card sub-tab switching
+function switchAcTab(acId) {
+  // Update sub-tab buttons
+  document.querySelectorAll('.ac-sub-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('onclick').includes(acId));
+  });
+
+  // Update action card panels
+  document.querySelectorAll('.ac-panel').forEach(panel => {
+    panel.classList.toggle('active', panel.dataset.ac === acId);
+  });
+}
+
+
+// Show upgrade tab
+function showUpgradeTab(id) {
+  document.querySelectorAll('.utab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.utab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('[onclick="showUpgradeTab(\'' + id + '\')"]').classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+// Scroll spy for sidebar
+window.addEventListener('scroll', () => {
+  const activeNav = document.querySelector('.tab-nav:not(.hidden)');
+  if (!activeNav) return;
+  
+  const links = activeNav.querySelectorAll('.sidebar-link');
+  const scrollPos = window.scrollY + 200;
+  
+  links.forEach(link => {
+    const targetId = link.getAttribute('href').substring(1);
+    const target = document.getElementById(targetId);
+    if (target) {
+      const isActive = scrollPos >= target.offsetTop && scrollPos < target.offsetTop + target.offsetHeight;
+      link.classList.toggle('active', isActive);
+    }
+  });
+});
+</script>
+
+<style>
+/* Guide Tab Navigation */
+.guide-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: var(--bg-secondary, #1a1d24);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: sticky;
+  top: 60px;
+  z-index: 100;
+}
+
+.guide-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--text-muted, #94a3b8);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.guide-tab-btn:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-primary, #e2e8f0);
+}
+
+.guide-tab-btn.active {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-color: transparent;
+  color: white;
+}
+
+.guide-tab-btn .tab-icon {
+  font-size: 1.2rem;
+}
+
+/* Tab Content */
+.guide-tab-content {
+  display: none;
+}
+
+.guide-tab-content.active {
+  display: block;
+}
+
+/* Sidebar Tab Navigation */
+.sidebar-nav.tab-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-nav.tab-nav.hidden {
+  display: none;
+}
+
+/* Action Card Sub-Tabs */
+.ac-sub-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  flex-wrap: wrap;
+}
+
+.ac-sub-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--text-muted, #94a3b8);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ac-sub-tab:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-primary, #e2e8f0);
+}
+
+.ac-sub-tab.active {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-color: transparent;
+  color: white;
+}
+
+.ac-sub-tab span {
+  font-size: 1rem;
+}
+
+/* Action Card Panels */
+.ac-panel {
+  display: none;
+}
+
+.ac-panel.active {
+  display: block;
+}
+
+/* Guide Flow Overview */
+.guide-flow-overview {
+  background: linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(168,85,247,0.1) 100%);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.gfo-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.gfo-icon {
+  font-size: 1.5rem;
+}
+
+.gfo-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text, #e8eaf0);
+}
+
+.gfo-timeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.gfo-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--bg3, #1c1f2a);
+  border-radius: 10px;
+  min-width: 80px;
+}
+
+.gfo-step--1 { border-left: 3px solid var(--accent-green, #3dba7e); }
+.gfo-step--2 { border-left: 3px solid var(--accent-blue, #4a9eff); }
+.gfo-step--3 { border-left: 3px solid var(--accent-gold, #f0c14b); }
+.gfo-step--4 { border-left: 3px solid #c084fc; }
+
+.gfo-num {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.gfo-step--1 .gfo-num { color: var(--accent-green, #3dba7e); }
+.gfo-step--2 .gfo-num { color: var(--accent-blue, #4a9eff); }
+.gfo-step--3 .gfo-num { color: var(--accent-gold, #f0c14b); }
+.gfo-step--4 .gfo-num { color: #c084fc; }
+
+.gfo-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gfo-loop {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  background: rgba(74,158,255,0.2);
+  color: var(--accent-blue, #4a9eff);
+  border-radius: 4px;
+}
+
+.gfo-arrow {
+  color: var(--text-muted, #7a7f9a);
+  font-size: 1.2rem;
+}
+
+.gfo-goal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: rgba(251,191,36,0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(251,191,36,0.3);
+}
+
+.gfo-goal-icon {
+  font-size: 1.5rem;
+}
+
+.gfo-goal-text {
+  font-size: 0.9rem;
+  color: var(--text, #e8eaf0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .guide-tabs {
+    padding: 12px 16px;
+    gap: 6px;
+  }
+
+  .guide-tab-btn {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+
+  .guide-tab-btn .tab-text {
+    display: none;
+  }
+
+  .guide-tab-btn .tab-icon {
+    font-size: 1.4rem;
+  }
+
+  .ac-sub-tabs {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .ac-sub-tab {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+
+  .guide-flow-overview {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .gfo-timeline {
+    gap: 8px;
+  }
+
+  .gfo-step {
+    min-width: 70px;
+    padding: 10px 12px;
+  }
+
+  .gfo-arrow {
+    font-size: 1rem;
+  }
+
+  .gfo-goal {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+}
+</style>
+
+</body>
+</html>

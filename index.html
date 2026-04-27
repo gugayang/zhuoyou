@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桌游研究室 · Board Game Lab</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">♟</span>
+      <div>
+        <div class="logo-main">桌游研究室</div>
+        <div class="logo-sub">Board Game Lab</div>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link active">首页</a>
+      <a href="guide.html" class="nav-link">规则讲解</a>
+      <a href="design.html" class="nav-link">机制研究</a>
+    </nav>
+  </div>
+</header>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-nav-items">
+    <a href="index.html" class="mobile-nav-item active">
+      <span class="mobile-nav-icon">🏠</span>
+      <span class="mobile-nav-label">首页</span>
+    </a>
+    <a href="guide.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">📖</span>
+      <span class="mobile-nav-label">规则</span>
+    </a>
+    <a href="design.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">🔬</span>
+      <span class="mobile-nav-label">研究</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">把复杂规则，<br/>变成清晰地图</h1>
+    <p class="hero-desc">这里既是玩家手册，也是设计师草稿本。<br/>拆解每一款游戏，提炼每一个机制。</p>
+    <div class="hero-btns">
+      <a href="guide.html" class="btn btn-primary">📖 查看规则讲解</a>
+      <a href="design.html" class="btn btn-secondary">🔬 进入机制研究</a>
+    </div>
+  </div>
+  <div class="hero-deco">
+    <div class="deco-card deco-1">🎲</div>
+    <div class="deco-card deco-2">♟</div>
+    <div class="deco-card deco-3">🃏</div>
+    <div class="deco-card deco-4">🎯</div>
+  </div>
+</section>
+
+<!-- ══════════════ TWO ZONES ══════════════ -->
+<section class="zones">
+  <div class="zone-card" onclick="location.href='guide.html'">
+    <div class="zone-icon">📖</div>
+    <div class="zone-label">ZONE 01</div>
+    <h2 class="zone-title">规则讲解 &amp; 攻略</h2>
+    <p class="zone-desc">把晦涩的规则书变成人话。流程图、速查表、新手指引——让任何人 10 分钟上手任何游戏。</p>
+    <ul class="zone-features">
+      <li>✦ 一句话核心玩法总结</li>
+      <li>✦ 分步流程图</li>
+      <li>✦ 新手常见误区对照表</li>
+      <li>✦ 策略技巧与攻略笔记</li>
+    </ul>
+    <div class="zone-cta">进入板块 →</div>
+  </div>
+
+  <div class="zone-divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">⚡</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="zone-card zone-card--design" onclick="location.href='design.html'">
+    <div class="zone-icon">🔬</div>
+    <div class="zone-label">ZONE 02</div>
+    <h2 class="zone-title">机制研究 &amp; 设计草稿</h2>
+    <p class="zone-desc">以设计师视角解剖游戏。提炼可复用机制，记录灵感，为创作自己的游戏积累素材。</p>
+    <ul class="zone-features">
+      <li>✦ 核心机制拆解与分类</li>
+      <li>✦ 机制优缺点评估</li>
+      <li>✦ 设计灵感与改造方向</li>
+      <li>✦ 原创游戏设计草稿</li>
+    </ul>
+    <div class="zone-cta">进入板块 →</div>
+  </div>
+</section>
+
+<!-- ══════════════ RECENT ══════════════ -->
+<section class="recent">
+  <div class="section-inner">
+    <h2 class="section-title">最近研究</h2>
+    <div class="game-grid">
+
+      <a href="guide.html#arknova" class="game-card">
+        <div class="game-card-header" style="background: linear-gradient(135deg, #1a6b3a 0%, #0d4a2a 100%);">
+          <span class="game-emoji">🦁</span>
+          <span class="game-zone-badge badge-guide">规则讲解</span>
+        </div>
+        <div class="game-card-body">
+          <h3>方舟动物园</h3>
+          <p>Ark Nova · 1-4人 · 90-150分钟</p>
+          <div class="game-tags">
+            <span class="tag">引擎构建</span>
+            <span class="tag">行动卡</span>
+            <span class="tag">双轨计分</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="design.html#arknova-mech" class="game-card">
+        <div class="game-card-header" style="background: linear-gradient(135deg, #1a3a6b 0%, #0d2a4a 100%);">
+          <span class="game-emoji">⚙️</span>
+          <span class="game-zone-badge badge-design">机制研究</span>
+        </div>
+        <div class="game-card-body">
+          <h3>方舟动物园 · 机制解剖</h3>
+          <p>行动强度循环 · 双轨收束机制</p>
+          <div class="game-tags">
+            <span class="tag">设计分析</span>
+            <span class="tag">张力设计</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="game-card game-card--empty">
+        <div class="game-card-header empty-header">
+          <span class="plus-icon">＋</span>
+        </div>
+        <div class="game-card-body">
+          <h3>下一款游戏</h3>
+          <p>持续研究中……</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="site-footer">
+  <p>🎲 桌游研究室 · 玩得明白，做得漂亮</p>
+</footer>
+
+</body>
+</html>
