@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>机制研究 · 桌游研究室</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body class="design-page">
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo" onclick="location.href='index.html'">
+      <span class="logo-icon">♟</span>
+      <div>
+        <div class="logo-main">桌游研究室</div>
+        <div class="logo-sub">Board Game Lab</div>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="guide.html" class="nav-link">规则讲解</a>
+      <a href="design.html" class="nav-link active">机制研究</a>
+    </nav>
+  </div>
+</header>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-nav-items">
+    <a href="index.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">🏠</span>
+      <span class="mobile-nav-label">首页</span>
+    </a>
+    <a href="guide.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">📖</span>
+      <span class="mobile-nav-label">规则</span>
+    </a>
+    <a href="design.html" class="mobile-nav-item active">
+      <span class="mobile-nav-icon">🔬</span>
+      <span class="mobile-nav-label">研究</span>
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero" style="background: linear-gradient(135deg, #0e1a2e 0%, #0e0f13 60%);">
+  <div class="page-hero-inner">
+    <div class="page-zone-label" style="color:var(--accent-blue);">🔬 ZONE 02 · DESIGN LAB</div>
+    <h1 class="page-title">机制研究 &amp; 设计草稿</h1>
+    <p class="page-desc">以设计师视角拆解每个游戏机制。提炼可复用的设计模式，记录改造灵感，为自己的游戏积累弹药。</p>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <!-- ═══════════ ARK NOVA 机制解剖 ═══════════ -->
+  <div class="game-entry" id="arknova-mech">
+
+    <div class="game-entry-header">
+      <div class="game-entry-emoji">⚙️</div>
+      <div class="game-entry-meta">
+        <h2>方舟动物园 · 机制解剖</h2>
+        <p>Ark Nova &nbsp;·&nbsp; 研究焦点：行动强度循环 / 双轨收束 / 空间-资源联动</p>
+        <div class="tag-row" style="margin-top:10px;">
+          <span class="tag-blue">机制分析</span>
+          <span class="tag-blue">张力设计</span>
+          <span class="tag-gold">设计草稿</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-entry-body">
+
+      <!-- 机制总览 -->
+      <div class="info-box">
+        <div class="info-box-title">🧩 核心机制清单</div>
+        <div class="mech-grid">
+          <div class="mech-card">
+            <div class="mech-card-type">ACTION MECHANISM</div>
+            <div class="mech-card-name">行动强度循环</div>
+            <div class="mech-card-desc">5张行动卡的位置决定强度，使用后自动"充能"——制造了天然的行动节奏控制。</div>
+          </div>
+          <div class="mech-card">
+            <div class="mech-card-type">SCORING MECHANISM</div>
+            <div class="mech-card-name">双轨收束计分</div>
+            <div class="mech-card-desc">两条分数线相向而行，相遇触发终局。强迫玩家在两个维度同步投入，偏科就会"越拉越远"。</div>
+          </div>
+          <div class="mech-card">
+            <div class="mech-card-type">SPATIAL MECHANISM</div>
+            <div class="mech-card-name">地图奖励解锁</div>
+            <div class="mech-card-desc">围栏建造覆盖特定格子时立即触发奖励，空间决策和资源管理深度耦合。</div>
+          </div>
+          <div class="mech-card">
+            <div class="mech-card-type">COST REDUCTION</div>
+            <div class="mech-card-name">图标链式减费</div>
+            <div class="mech-card-desc">关联动物园图标对动物卡每个图标减3费——玩家主动构建减费引擎，形成滚雪球效应。</div>
+          </div>
+          <div class="mech-card">
+            <div class="mech-card-type">HAND MANAGEMENT</div>
+            <div class="mech-card-name">手牌上限压力</div>
+            <div class="mech-card-desc">休息时强制检查手牌上限，囤牌会被弃掉——倒逼玩家保持流动，不能无限囤积。</div>
+          </div>
+          <div class="mech-card">
+            <div class="mech-card-type">WORKER PLACEMENT</div>
+            <div class="mech-card-name">协会位置占用</div>
+            <div class="mech-card-desc">协会板位置有限，玩家之间存在资源竞争，工作人员在休息时重置。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 机制深挖 1：行动强度循环 -->
+      <div class="info-box">
+        <div class="info-box-title">🔍 深挖 01 · 行动强度循环（Escalating Actions）</div>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.2rem;">
+          借鉴自《文明：新曙光》，是方舟动物园最标志性的系统设计。
+        </p>
+
+        <p style="font-size:0.9rem;margin-bottom:1rem;"><strong>它解决了什么问题？</strong></p>
+        <table>
+          <tr><th>传统行动系统的问题</th><th>行动强度循环的解法</th></tr>
+          <tr><td>玩家可以每轮无限复用强力行动</td><td>用过的强行动自动"降级"，形成天然冷却</td></tr>
+          <tr><td>行动选择缺乏前瞻思考</td><td>必须规划2-3步，考虑行动充能周期</td></tr>
+          <tr><td>玩家差异化策略难以体现</td><td>不同玩家对5张卡的优先级判断不同，策略多样</td></tr>
+        </table>
+
+        <div class="design-note">
+          <div class="design-note-label">✏️ 设计师视角 · 评估</div>
+          <p>
+            <strong style="color:var(--text)">优点：</strong>简单规则创造深度决策，不需要复杂计算就能感受到"节奏控制"的乐趣。<br/>
+            <strong style="color:var(--text)">局限：</strong>5张固定行动卡在前期可能感觉僵硬，X令牌（立即升级行动）是官方对此的补丁设计。<br/>
+            <strong style="color:var(--text)">可移植性：★★★★★</strong> 这个机制可以移植到几乎任何类型的游戏，值得深度研究。
+          </p>
+        </div>
+
+        <p style="font-size:0.9rem;margin:1rem 0 0.5rem;"><strong>复杂度评级：</strong></p>
+        <div class="rating-row">
+          <div class="rating-label">规则复杂度</div>
+          <div class="rating-bar"><div class="rating-fill" style="width:30%"></div></div>
+          <div class="rating-num">低</div>
+        </div>
+        <div class="rating-row">
+          <div class="rating-label">决策深度</div>
+          <div class="rating-bar"><div class="rating-fill" style="width:85%"></div></div>
+          <div class="rating-num">高</div>
+        </div>
+        <div class="rating-row">
+          <div class="rating-label">可移植性</div>
+          <div class="rating-bar"><div class="rating-fill" style="width:95%"></div></div>
+          <div class="rating-num">极高</div>
+        </div>
+      </div>
+
+      <!-- 机制深挖 2：双轨收束 -->
+      <div class="info-box">
+        <div class="info-box-title">🔍 深挖 02 · 双轨收束计分（Converging Tracks）</div>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.2rem;">
+          这是方舟动物园最精巧的设计——用终局触发条件来强制玩家平衡两个维度。
+        </p>
+
+        <p style="font-size:0.9rem;margin-bottom:1rem;"><strong>运作逻辑：</strong></p>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-num">→</div>
+            <div class="flow-content">
+              <h4>吸引力轨道（商业）</h4>
+              <p>引进动物、建设施、赞助商 → 分数向右增加</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">←</div>
+            <div class="flow-content">
+              <h4>保育轨道（公益）</h4>
+              <p>参与保育项目、协会合作 → 分数向左增加</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">✓</div>
+            <div class="flow-content">
+              <h4>两线相遇 = 游戏结束</h4>
+              <p>两条分数越接近，你的最终得分越高</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="design-note">
+          <div class="design-note-label">✏️ 设计师视角 · 评估</div>
+          <p>
+            <strong style="color:var(--text)">精妙之处：</strong>它把"如何结束游戏"和"如何评分"合并成同一件事，极大简化了玩家的心智模型。同时，与主题高度契合——动物园本就需要平衡商业运营和保育使命。<br/>
+            <strong style="color:var(--text)">局限：</strong>两条轨道初始间距固定，先手玩家可能有轻微优势（可通过不同起始地图修正）。<br/>
+            <strong style="color:var(--text)">可移植性：★★★★☆</strong> 适合任何"需要强制平衡两个对立目标"的主题。
+          </p>
+        </div>
+      </div>
+
+      <!-- 整体张力分析 -->
+      <div class="info-box">
+        <div class="info-box-title">⚡ 整体张力分析</div>
+        <table>
+          <tr><th>张力类型</th><th>在方舟动物园中的体现</th></tr>
+          <tr><td><strong>短期 vs 长期</strong></td><td>现在打出手牌快速推进 vs 攒着等更好的卡？</td></tr>
+          <tr><td><strong>广度 vs 深度</strong></td><td>多类动物齐头并进 vs 专精一条赛道？</td></tr>
+          <tr><td><strong>攻势 vs 守势</strong></td><td>快速推进终局 vs 让对手先结束然后做好准备？</td></tr>
+          <tr><td><strong>商业 vs 保育</strong></td><td>核心双轨张力，融入到每一个决策中</td></tr>
+          <tr><td><strong>空间效率 vs 灵活性</strong></td><td>密集建造解锁更多奖励 vs 留空间应对大型动物？</td></tr>
+        </table>
+        <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted);">
+          方舟动物园的高评价来自于<strong style="color:var(--text)">张力的高密度</strong>——几乎每个决策都有 2-3 层考量，且这些考量都指向不同方向，没有明显的"最优解"。
+        </p>
+      </div>
+
+      <!-- 设计草稿区 -->
+      <div class="info-box" style="border-color:rgba(240,193,75,0.3);">
+        <div class="info-box-title" style="color:var(--accent-gold);">📐 设计草稿 · 从方舟动物园提炼的可复用模式</div>
+
+        <p style="font-size:0.9rem;margin-bottom:1.2rem;color:var(--text-muted);">以下是可以直接搬运或改造到自创游戏中的设计模式：</p>
+
+        <div class="design-note">
+          <div class="design-note-label">模式 A · 行动冷却队列</div>
+          <p>核心公式：<strong style="color:var(--text)">N张行动卡 + 位置=强度 + 使用后移到最弱位</strong><br/>
+          改造方向：卡的数量可以调（3-7张），强度梯度可以是线性/非线性，X令牌式插入可做扩展模块。</p>
+        </div>
+
+        <div class="design-note">
+          <div class="design-note-label">模式 B · 双维平衡终局触发</div>
+          <p>核心公式：<strong style="color:var(--text)">两个相向运动的指标 + 相遇=游戏结束 + 接近程度=得分</strong><br/>
+          改造方向：两个维度可换成任何主题对立面（速度/稳定、攻击/防御、个人/团队）。</p>
+        </div>
+
+        <div class="design-note">
+          <div class="design-note-label">模式 C · 空间-奖励耦合地图</div>
+          <p>核心公式：<strong style="color:var(--text)">有限格子地图 + 特定格触发即时奖励 + 不规则形状填充</strong><br/>
+          改造方向：可以换成城市建设、地下城布局、飞船舱位等各类主题空间拼图。</p>
+        </div>
+
+        <div class="design-note">
+          <div class="design-note-label">模式 D · 图标链式减费引擎</div>
+          <p>核心公式：<strong style="color:var(--text)">收集标志物 → 同类卡打出时减费 → 越专精越便宜</strong><br/>
+          改造方向：适合任何需要"专业化路线"的游戏，也可以改成加速、额外行动等其他奖励。</p>
+        </div>
+
+      </div>
+
+      <!-- 待研究问题 -->
+      <div class="info-box" style="border-color:rgba(255,255,255,0.1);">
+        <div class="info-box-title">❓ 待深入研究的问题</div>
+        <ul style="list-style:none;font-size:0.9rem;color:var(--text-muted);">
+          <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);">🔲 海洋世界扩展的"波浪机制"如何影响行动节奏？</li>
+          <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);">🔲 不同起始地图的不对称性对平衡性的影响有多大？</li>
+          <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);">🔲 X令牌的设计意图：是对行动冷却系统的修补，还是意图中的弹性逃逸口？</li>
+          <li style="padding:8px 0;">🔲 如果将"双轨收束"机制改为3条轨道，会发生什么？决策压力是否过大？</li>
+        </ul>
+      </div>
+
+    </div><!-- /game-entry-body -->
+  </div><!-- /game-entry -->
+
+  <!-- ═══════════ 机制库索引 ═══════════ -->
+  <div style="margin-top:60px;">
+    <h2 class="section-title" style="margin-bottom:1.5rem;">📚 机制库索引（持续积累）</h2>
+    <table>
+      <tr>
+        <th>机制名称</th>
+        <th>来源游戏</th>
+        <th>类型</th>
+        <th>可移植性</th>
+        <th>设计草稿状态</th>
+      </tr>
+      <tr>
+        <td>行动强度循环</td>
+        <td>方舟动物园 / 文明新曙光</td>
+        <td>行动选择</td>
+        <td><span class="tag-green">★★★★★</span></td>
+        <td><span class="tag-gold">已提炼</span></td>
+      </tr>
+      <tr>
+        <td>双轨收束计分</td>
+        <td>方舟动物园</td>
+        <td>计分 / 终局触发</td>
+        <td><span class="tag-green">★★★★☆</span></td>
+        <td><span class="tag-gold">已提炼</span></td>
+      </tr>
+      <tr>
+        <td>空间-奖励耦合</td>
+        <td>方舟动物园</td>
+        <td>空间管理</td>
+        <td><span class="tag-green">★★★★☆</span></td>
+        <td><span class="tag-gold">已提炼</span></td>
+      </tr>
+      <tr>
+        <td>图标链式减费</td>
+        <td>方舟动物园</td>
+        <td>引擎构建</td>
+        <td><span class="tag-green">★★★★★</span></td>
+        <td><span class="tag-gold">已提炼</span></td>
+      </tr>
+      <tr>
+        <td colspan="5" style="text-align:center;color:var(--text-muted);font-style:italic;">
+          … 更多机制待研究添加
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 占位 -->
+  <div style="text-align:center;padding:60px 0;margin-top:40px;color:var(--text-muted);border:2px dashed var(--border);border-radius:var(--radius-lg);">
+    <div style="font-size:3rem;margin-bottom:1rem;">🔬</div>
+    <p style="font-size:1.1rem;">下一个机制研究对象待定……</p>
+    <p style="font-size:0.85rem;margin-top:0.5rem;">研究新游戏时会同步拆解其核心机制。</p>
+  </div>
+
+</div><!-- /page-content -->
+
+<footer class="site-footer">
+  <p>🎲 桌游研究室 · 玩得明白，做得漂亮</p>
+</footer>
+
+</body>
+</html>
